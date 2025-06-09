@@ -234,6 +234,7 @@ fonction fibo(n: entier) -> entier:
 
   renvoyer f_n
 ```
+
 - Correspond à la definition alternative $F_{n+2} = F_{n} + F_{n+1}$ équivalente à $F_{n} = F_{n-2} + F_{n}$
 
 ---
@@ -730,4 +731,4 @@ class: text-center
 
 # Turingtoy
 
-- Le sujet est dans le README du repository: https://gitlab.com/maths-2600/turingtoy-base
+- Le sujet est dans [le README du projet](https://gitlab.com/maths-2600/monorepo/-/blob/main/apps/turingtoy/README.md?ref_type=heads)

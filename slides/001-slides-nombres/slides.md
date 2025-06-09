@@ -47,9 +47,7 @@ css: unocss
 - Background:
   - Recherche et développement 3D, spécialisé en synthèse d'images, développement de moteurs 3D
   - Développement full-stack, cloud & infra
-  - Développement blockchain, crypto-monnaies, finance décentralisée et tokenomics
-    - En poste chez Nomiks
-- Cours de maths en 1ere année, et cours de blockchain en 3ème année
+  - Développement blockchain, crypto-monnaies, tokenomics, finance décentralisée et trading algorithmique
 
 ---
 layout: cover
@@ -168,9 +166,8 @@ $$
 
 # TP: coder en python l'opérateur successeur
 
-- Clonez le repository https://gitlab.com/maths-2600/arithmatoy-base qui servira pour les TPs et le projet 1
-- Suivez les instructions du README pour mettre un place l'environnement de développement python pour les TPs
-- Les fonctions sont à coder dans le fichier `tests/test_tp.py`
+- Suivez les instructions du README du repo https://gitlab.com/maths-2600/monorepo pour la mise en place de l'environnement de développement du cours
+- Les premiers exercices sont des fonctions à coder dans `apps/tp-nombres/src/tp_nombres/__init__.py`
 - Ecrire une fonction `nombre_entier(n: int) -> str` qui pour un nombre entier $n$ donné nous renvoie sa représentation avec des $S$. Examples:
   - `nombre_entier(0) == "0"`
   - `nombre_entier(1) == "S0"`
@@ -1042,7 +1039,7 @@ class: text-center
 
 # Elévation à la puissance
 
-- Trouver un algorithme efficace pour implémenter une fonction `pow(a, n)` (avec a flottant, n entier) calculant $a^n$
+- Trouver un algorithme efficace pour implémenter une fonction `my_pow(a, n)` (avec a flottant, n entier) calculant $a^n$
 
 ---
 layout: intro
@@ -1056,4 +1053,4 @@ class: text-center
 # Sujet
 
 - L'objectif de ce projet est d'implémenter en C les algorithmes d'addition, soustraction et multiplication vu à l'école primaire.
-- Vous trouverez le sujet et les instructions dans le README du [repository](https://gitlab.com/maths-2600/arithmatoy-base).
+- Vous trouverez le sujet et les instructions dans le [README du projet](https://gitlab.com/maths-2600/monorepo/-/blob/main/apps/arithmatoy/README.md?ref_type=heads).

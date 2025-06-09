@@ -162,7 +162,7 @@ class: text-center
 
 # Utilitaires de codage
 
-- Voir script python `src/cryptoy/utils.py` dans [le repo de TP](https://gitlab.com/maths-2600/cryptoy-base).
+- Voir script python `src/cryptoy/utils.py` dans [le repo de TP](https://gitlab.com/maths-2600/monorepo/-/blob/main/apps/cryptoy/src/cryptoy/utils.py?ref_type=heads).
 
 ---
 
@@ -280,7 +280,6 @@ class: text-center
 
 # TP: Chiffrement de César
 
-- Forkez et clonez [le repository de TP](https://gitlab.com/maths-2600/cryptoy-base), suivez le README pour mettre en place votre environnement de dev
 - Implémenter le chiffrement de césar sur unicode dans le fichier `src/cryptoy/caesar_cipher.py`
   - Une fonction `def encrypt(msg: str, shift: int) -> str` qui doit chiffrer la chaine unicode `msg` selon le décalage `shift` (entre 0 et 0x110000 - 1)
   - Une fonction `def decrypt(msg: str, shift: int) -> str` qui doit dechiffrer la chaine unicode `msg` selon le décalage `shift` (entre 0 et 0x110000 - 1)
@@ -463,7 +462,7 @@ class: text-center
 - On peut combiner plusieurs permutations pour chiffrer un message
 - A chaque symbole on change de permutation
 - Exemple: le carré de Vigenère
-  - https://www.fil.univ-lille1.fr/~wegrzyno/Enigma_La_Coupole_2001/enigma/vigenere.html
+  - https://www.dcode.fr/chiffre-vigenere
   - Tous les décalage possibles
   - On peut se donner une clef via un mot/phrase secrète, et pour chaque lettre de celle ci on prend la permutation qui commence par cette lettre
 - Babbage (l'inventeur de la machine analytique) à travaillé au cassage des chiffrement de Vigenère au cours du 19ème siècle

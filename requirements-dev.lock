@@ -10,8 +10,11 @@
 #   universal: true
 
 -e file:apps/arithmatoy
+-e file:apps/cryptoy
 -e file:apps/tp-nombres
 -e file:apps/turingtoy
+cffi==1.17.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
 click==8.2.1
     # via typer
 colorama==0.4.6 ; sys_platform == 'win32' or platform_system == 'Windows'
@@ -19,6 +22,8 @@ colorama==0.4.6 ; sys_platform == 'win32' or platform_system == 'Windows'
     # via pytest
 coverage==7.8.2
     # via pytest-cov
+cryptography==45.0.3
+    # via cryptoy
 deepdiff==8.5.0
     # via turingtoy
 iniconfig==2.1.0
@@ -30,6 +35,8 @@ mdurl==0.1.2
 mypy==1.16.0
 mypy-extensions==1.1.0
     # via mypy
+names==0.3.0
+    # via cryptoy
 orderly-set==5.4.1
     # via deepdiff
 packaging==25.0
@@ -38,6 +45,8 @@ pathspec==0.12.1
     # via mypy
 pluggy==1.6.0
     # via pytest
+pycparser==2.22 ; platform_python_implementation != 'PyPy'
+    # via cffi
 pygments==2.19.1
     # via pytest
     # via rich

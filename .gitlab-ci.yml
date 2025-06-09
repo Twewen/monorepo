@@ -116,3 +116,9 @@ pytest-turingtoy:
   stage: test
   script:
     - rye run pytest apps/turingtoy
+
+pytest-cryptoy:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/cryptoy

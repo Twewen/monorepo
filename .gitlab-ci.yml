@@ -1,3 +1,8 @@
+stages:
+  - build
+  - deploy
+  - test
+
 .pnpm:
   image: node:latest
   before_script:
@@ -19,9 +24,19 @@
     paths:
       - .pnpm-store
 
-stages:
-  - build
-  - deploy
+.rye:
+  image: python:3.12
+  before_script:
+    - curl -sSf https://rye.astral.sh/get | RYE_INSTALL_OPTION="--yes" bash
+    - source "$HOME/.rye/env"
+    - rye sync
+  cache:
+    key:
+      files:
+        - requirements-dev.lock
+        - requirements.lock
+    paths:
+      - .venv
 
 build-slides:
   stage: build
@@ -56,3 +71,54 @@ pages:
     - echo "Deploying to GitLab Pages"
   rules:
     - if: $CI_COMMIT_BRANCH == "deploy-slides"
+
+.build-arithmatoy:
+  extends: .rye
+  image: archlinux
+  stage: build
+  script:
+    - pacman -Syu --noconfirm base-devel gdb valgrind git cmake curl unzip tar zip
+    - rye run arithmatoy setup
+    - rye run arithmatoy build
+  artifacts:
+    paths:
+      - .local/cmake/
+  cache:
+    - key: vcpkg
+      paths:
+        - .local/vcpkg
+    - key: cmake
+      paths:
+        - .local/cmake
+
+.ctest-arithmatoy:
+  extends: .rye
+  stage: test
+  needs: ["build-arithmatoy"]
+  script:
+    - rye run arithmatoy ctest
+
+.pytest-arithmatoy:
+  extends: .rye
+  stage: test
+  needs: ["build-arithmatoy"]
+  script:
+    - rye run pytest -k test_arithmatoy
+
+pytest-tp-nombres:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/tp-nombres
+
+pytest-turingtoy:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/turingtoy
+
+pytest-cryptoy:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/cryptoy

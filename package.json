@@ -1,16 +1,19 @@
 {
-  "name": "turborepo-empty-starter",
+  "name": "maths-2600-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "An empty Turborepo starter",
-  "main": "index.js",
+  "description": "Monorepo pour le cours de maths de l'école 2600",
   "scripts": {
     "build": "turbo build",
     "lint": "turbo lint",
-    "dev": "turbo dev"
+    "dev": "turbo dev",
+    "build:gitlab-pages": "turbo build:gitlab-pages"
   },
   "keywords": [],
-  "author": "tknickman",
+  "author": "c2ba",
   "license": "ISC",
-  "packageManager": "pnpm@7.30.5"
+  "packageManager": "pnpm@7.30.5",
+  "devDependencies": {
+    "turbo": "^2.5.4"
+  }
 }

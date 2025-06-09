@@ -5,7 +5,8 @@
   "scripts": {
     "build": "slidev build",
     "dev": "slidev --open",
-    "export": "slidev export"
+    "export": "slidev export",
+    "build:gitlab-pages": "slidev build --base /004-algorithmique/"
   },
   "dependencies": {
     "@slidev/cli": "^51.8.1",

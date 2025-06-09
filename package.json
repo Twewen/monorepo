@@ -6,7 +6,8 @@
   "scripts": {
     "build": "turbo build",
     "lint": "turbo lint",
-    "dev": "turbo dev"
+    "dev": "turbo dev",
+    "build:gitlab-pages": "turbo build:gitlab-pages"
   },
   "keywords": [],
   "author": "c2ba",

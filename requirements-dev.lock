@@ -10,6 +10,7 @@
 #   universal: true
 
 -e file:apps/arithmatoy
+-e file:apps/tp-nombres
 click==8.2.1
     # via typer
 colorama==0.4.6 ; sys_platform == 'win32' or platform_system == 'Windows'

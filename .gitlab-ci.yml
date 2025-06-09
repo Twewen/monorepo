@@ -25,7 +25,7 @@ stages:
       - .pnpm-store
 
 .rye:
-  image: python:3.12-slim
+  image: python:3.12
   before_script:
     - curl -sSf https://rye.astral.sh/get | RYE_INSTALL_OPTION="--yes" bash
     - source "$HOME/.rye/env"
@@ -104,3 +104,9 @@ pages:
   needs: ["build-arithmatoy"]
   script:
     - rye run pytest -k test_arithmatoy
+
+pytest-tp-nombres:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/tp-nombres

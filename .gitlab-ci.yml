@@ -110,3 +110,9 @@ pytest-tp-nombres:
   stage: test
   script:
     - rye run pytest apps/tp-nombres
+
+pytest-turingtoy:
+  extends: .rye
+  stage: test
+  script:
+    - rye run pytest apps/turingtoy

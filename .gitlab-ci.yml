@@ -72,14 +72,14 @@ pages:
   rules:
     - if: $CI_COMMIT_BRANCH == "deploy-slides"
 
-.build-arithmatoy:
+build-ctest-arithmatoy:
   extends: .rye
   image: archlinux
   stage: build
   script:
     - pacman -Syu --noconfirm base-devel gdb valgrind git cmake curl unzip tar zip
     - rye run arithmatoy setup
-    - rye run arithmatoy build
+    - rye run arithmatoy ctest
   artifacts:
     paths:
       - .local/cmake/
@@ -91,17 +91,10 @@ pages:
       paths:
         - .local/cmake
 
-.ctest-arithmatoy:
+pytest-arithmatoy:
   extends: .rye
   stage: test
-  needs: ["build-arithmatoy"]
-  script:
-    - rye run arithmatoy ctest
-
-.pytest-arithmatoy:
-  extends: .rye
-  stage: test
-  needs: ["build-arithmatoy"]
+  needs: ["build-ctest-arithmatoy"]
   script:
     - rye run pytest -k test_arithmatoy
 

@@ -1,3 +1,4 @@
+import platform
 import shlex
 import subprocess
 from enum import StrEnum
@@ -70,6 +71,7 @@ def vcpk_install():
     run_command(
         "bash bootstrap-vcpkg.sh -useSystemBinaries",
         cwd=VCPKG_PATH,
+        shell=True if platform.system() == "Windows" else False,
     )
     run_command(
         f"{VCPKG_EXE_PATH.as_posix()} upgrade --no-dry-run",
@@ -102,8 +104,9 @@ def cmake_build(*, mode: BuildMode):
 def cmake_test(*, rebuild: bool, mode: BuildMode, regex: str | None):
     if rebuild:
         cmake_build(mode=mode)
+    suffix = f" -R {regex}" if regex else ""
     run_command(
-        f"ctest --test-dir {CMAKE_BUILD.as_posix()} --output-on-failure -C {mode} -V -R {regex or ''}",
+        f"ctest --test-dir {CMAKE_BUILD.as_posix()} --output-on-failure -C {mode} -V{suffix}",
         check=False,
     )
 
@@ -115,7 +118,7 @@ def run_command(cmd: str, *args, **kwargs):
         cmd_,
         *args,
         **{
-            "shell": True,
+            "shell": False,
             "check": True,
             "universal_newlines": True,
             **kwargs,

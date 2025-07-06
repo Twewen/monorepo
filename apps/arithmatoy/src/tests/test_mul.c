@@ -28,6 +28,7 @@ static void test_mul_random_numbers(void **state) {
     sprintf(result_buffer, "%lld", lhs * rhs);
 
     const char *result = arithmatoy_mul(10, lhs_buffer, rhs_buffer);
+    assert_string_equal(result, result_buffer);
   }
 }
 

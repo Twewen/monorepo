@@ -12,8 +12,9 @@ stages:
     - echo $CI_PAGES_URL
     - node --version
     - npm --version
-    - wget -qO- https://get.pnpm.io/install.sh | ENV="$HOME/.bashrc" SHELL="$(which bash)" bash -
-    - source $HOME/.bashrc
+    - npm install -g corepack@latest
+    - corepack enable
+    - corepack prepare --activate
     - pnpm --version
     - pnpm config set store-dir .pnpm-store
     - pnpm install

@@ -85,49 +85,76 @@ class: text-center
 # Qu’est ce qu’un nombre ?
 
 - Représente le concept de quantité d’objets
-  - 0 =
-  - 1 = 🍎
-  - 2 = 🍎🍎
-  - ...
-  - 8 = 🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎
+<NombreWidget />
 - On peut les représenter de différentes manières
-  - La notation en pommes (pas de pomme, une pomme 🍎, deux pommes |🍎🍎, ...)
-  - La notation « classique » en base 10: 0, 1, 2, ..., 11, 12, ..., 10478, ...
-- On les appelle les **nombres entiers naturels**
+  - La notation en pommes (pas de pomme, une pomme 🍎, deux pommes 🍎🍎, ...)
+  - La notation « classique » en base 10: 0, 1, 2, ..., 11, 12, ..., 10478, ...
+  - La notation en d'autres bases: binaire, hexa, ...
+- Le nombre est une abstraction
+  - Une notation c'est de la syntaxe
+  - Le concept abstrait c'est la sémantique = le sens
+- On appelle **nombres entiers naturels** les nombres qui représente des quantité d'objets
+
 
 ---
 
-# Formaliser une définition de nombre entier
+# Comment formaliser les nombres entier ?
 
-- Comment définir les nombres entier ?
-  - On cherche à préciser la définition intuitive "nombre d'objets"
-  - On veut une définition syntaxique: une règle de construction permettant de construire tous les nombres entier
-- Exemple avec les pommes
-  - avec le symbole 🍎, je peux construire le nombre 1
-  - Partant du nombre 1, je peux construire le nombre 2 en ajoutant une pomme devant:
+- On cherche à préciser la définition intuitive "nombre d'objets"
+  - On veut une définition syntaxique: **des règles de construction mécaniques permettant de construire tous les nombres entier**
+- Exemple de règles sur la notation pomme 🍎
+  - avec le symbole 🍎, je construit le nombre qui représente un objet
+  - pour construire le nombre 🍎🍎 qui représente deux objets, je peux partir de 🍎 et ajouter une pomme devant:
     - 🍎 -> 🍏🍎
   - Je peux répéter autant de fois que je veux, pour construire:
-    - 🍎🍎 -> 🍏🍎🍎
-    - 🍎🍎🍎 -> 🍏🍎🍎🍎
+    - 🍎🍎 -> 🍏🍎🍎 "trois objets"
+    - 🍎🍎🍎 -> 🍏🍎🍎🍎 "quatre objets"
     - ...
-- On remarque la propriété fondamentale suivante:
-  - Un entier naturel à toujours un unique entier qui le suit, son « successeur »
 
 ---
 
-# Règles de construction des nombres entier
+# Propriétés fondamentales de nombres entiers naturels
 
-- On définit les nombres entiers naturels par:
+Ce qu'on cherche à construire, ce sont des règles qui permettent d'écrire et manipuler des objets sur papier (objets syntaxiques), qui vont se comporter comme des entiers naturels, c'est à dire permettre de compter, et respecter des propriétés fondamentales qui les définissent.
+
+Il faut donc identifier des propriétés qui caractérisent les entiers naturels, en voici deux:
+
+- il existe au moins un entier naturel représentant "aucun", on l'appelle "zéro"
+- étant donné un entier naturel, on peut toujours compter un cran plus loin, à l'infini
+
+---
+
+# Notion de "successeur"
+
+Le principe d'ajouter une 🍎 pour construire le nombre suivant, c'est le fait de pouvoir compter un cran plus loin. Il nous dit: **si j'ai un nombre, je peux toujours construire un nombre plus grand d'une unité en ajoutant une 🍎**
+
+En l'explicitant avec une notation et des règles, on formalise une syntaxe pour **manipuler des nombres symboliquement**
+
+La propriété fondamentale des nombres entiers naturels est: **Un entier naturel à toujours un unique entier qui le suit, son "successeur"**
+
+<SuccesseurWidget />
+
+---
+
+# Notation mathématique "successeur"
+
+On définit les nombres entiers naturels par:
   - L’élément appelé "zéro" et noté $0$ est un entier naturel
-  - Tout entier naturel $n$ a un unique successeur, noté $Sn$ qui est un entier naturel.
-- En language mathématique on note:
+  - Tout entier naturel $n$ a un unique successeur noté $Sn$, qui est également un entier naturel
+
+En language mathématique on note ces 2 règles:
 
 $$
 0 \in \N \\
 n \in \N \implies Sn \in \N
 $$
-- La première ligne se lit "$0$ appartient à $\N$, où $\N$ réprésente l'ensemble des entiers naturel
+- La première ligne se lit "$0$ appartient à $\N$", où $\N$ réprésente l'ensemble des entiers naturel
 - La deuxième ligne se lit "si $n$ appartient à $\N$, alors $Sn$ appartient à $\N$"
+
+Une autre manière de le noter, via une égalité d'ensembles:
+$$
+\N = \lbrace 0 \rbrace \cup \lbrace Sn | n \in \N \rbrace
+$$
 
 ---
 
@@ -138,29 +165,58 @@ $$
 - Par définition, "Tout entier naturel $n$ a un unique successeur, noté $Sn$ qui est un entier naturel."
   - Or $0$ est un entier naturel
   - En prenant $n = 0$, on a $Sn = S0$, le successeur de $0$
-  - Il représente le nombre « un »
-  - ou une pomme 🍎
+    - Il représente le nombre « un »
+    - ou une pomme 🍎
 - Puisque $S0$ est un entier naturel:
   - En prenant $n = S0$, on a $Sn = SS0$, le successeur de $S0$
-  - Il représente le nombre « deux »
-  - ou deux pommes 🍎🍎
+    - Il représente le nombre « deux »
+    - ou deux pommes 🍎🍎
 - $SSS0$, $SSSS0$, $SSSSS0$, … sont des entiers naturels
-  - Tout comme 🍎🍎🍎, 🍎🍎🍎🍎, 🍎🍎🍎🍎🍎
+  - Tout comme 🍎🍎🍎, 🍎🍎🍎🍎, 🍎🍎🍎🍎🍎 en notation pommes
 
 ---
 
 # L'opérateur successeur
 
-- Ajouter un $S$, c'est comme ajouter une pomme 🍎 devant, les règle version pommes:
+- Ajouter un $S$, c'est comme ajouter une pomme 🍎 devant, en version pommes ça donnerait:
   - Tout entier naturel $n$ a un unique successeur, noté 🍎$n$ qui est un entier naturel.
-- Le $S$ s'appelle l'opérateur "successeur", il s'applique à un nombre $n$ pour donner son suivant $Sn$
-- En terme de calcul « classique », l’opération $Sn$ correspond à faire $n + 1$
-  - Mais on a pas encore définit l’opération $+$ !
-- Ici on reste à un niveau syntaxique très mécanique
-  - On part de $0$, et on ajoute des $S$ devant itérativement pour construire les autres nombres
-  - La logique du $+$ n'existe pas encore dans notre univers
-- Bien comprendre ici qu'on cherche à définir une opération minimale pour construire une représentation des nombres entier
+- Le $S$ s'appelle l'opérateur "successeur", il s'applique à un nombre $n$ pour donner son successeur $Sn$
+  - La quantité de S observé sur la notation, c'est le nombre naturel représenté
+  - SS0 -> on observe "deux" S
+  - SSSSS0 -> on observe "cinq" S
+
+<OperateurSuccesseurWidget />
+
+---
+
+# Rapport avec les maths "classique"
+
+En terme de calcul « classique », l’opération $Sn$ correspond à faire $n + 1$
+- Exemple: Si $n = SSS0$, c'est à dire 3, alors "Sn = SSSS0", c'est à dire 4. On a bien $4 = 3 + 1$
+- Mais pour l'instant $+$ n'est pas un symbole de notre représentation, il faut le définir par des règles !
+
+Ici on reste à un niveau syntaxique très mécanique
+- On part de $0$, et on ajoute des $S$ devant itérativement pour construire les autres nombres
+- La logique du $+$ n'existe pas encore dans notre univers
+
+Bien comprendre ici qu'on cherche à définir une opération minimale pour construire une représentation des nombres entier
   - L'ajout de $S$ pour construire les nombres, c'est vraiment comme représenter "un nombre d'objets", des $S$ en l'occurence, mais ça pourrait être n'importe quoi.
+
+---
+
+# Synthèse de notre language mathématique
+
+Notre langage est très primitif, il est constitué de 2 symboles et d'une opération
+
+Les symboles sont "0" et "S"
+
+L'opération c'est la **concaténation**: on peut coller ensemble des symboles pour construire des chaines
+
+Mais pas n'importe comment: "S" ne peut pas apparaitre seul, et on ne peut coller "S" qu'à gauche.
+
+On peut donc écrire "0", puis coller "S" à gauche pour obtenir "S0", puis coller encore une fois pour obtenir "SS0", etc.
+
+C'est purement conventionnel, on choisit de coller à gauche mais on aurait pu choisir à droite, on choisit "0" et "S" mais on peut choisir les symboles qu'on veut (symbole vide et 🍎)
 
 ---
 
@@ -181,67 +237,136 @@ $$
 
 # Définir des opérations
 
-- La **substitution** comme mécanisme fondamental
-  - Une règle de substitution s'écrit sous la forme $x \rightarrow y$
-  - Elle indique que j'ai le droit de remplacer $x$ par $y$
-  - D'un point de vue mécanique, cela indique "si je vois $x$, je peux mettre $y$ a la place et continuer d'autres substitution"
-- On va définir l’addition, la multiplication et l’exponentiation simplement par substitution
+Notre language de symboles pour manipuler les entiers naturel est constitué de deux symboles: "0" et "S"
+
+On aimerait pouvoir faire des opérations $+$ et $\times$ qui traduise l'intuition "ajouter des nombres" et "multiplier des nombres"
+
+Pour introduire ces symboles dans notre language, il faut définir ce que leur syntaxe signifie
+
+En pratique, cela se fait en construisant un algorithme qui permet de "faire disparaitre" ces symboles pour retomber uniquement sur les symboles de base
+
+On voudrait pouvoir formaliser:
+- $SS0 + SSS0$ c'est pareil que $SSSSS0$ ($2 + 3$ c'est pareil que 5)
+- $SS0 \times SSS0$ c'est pareil que $SSSSSS0$ ($2 \times 3$ c'est pareil que 6)
+
+Sur ces deux exemples, le symbole $+$ ou $\times$ disparait pour retomber sur un nombre
+
+---
+
+# Règles de substitution
+
+Une grande partie des maths consiste à *remplacer*, ou **substituer** des expressions équivalentes.
+
+Une règle de substitution s'écrit sous la forme $x \rightarrow y$
+- Elle indique que j'ai le droit de remplacer $x$ par $y$, et inversement
+
+En général une règle va dépendre d'une ou plusieurs variables qu'on peut remplacer par des nombres, ou des formules, ou des phrases.
+
+Un exemple de règle de substitution qu'on peut dériver de notre définition des entiers naturels:
+- $n$ est un entier naturel $\rightarrow Sn$ est un entier naturel
+
+C'est quelque chose de purement mécanique, faisable par un humain sur papier, ou une machine, sans réfléchir: on applique juste les règles
+
+La reflexion vient en amont pour définir des règles qui **traduisent l'intuition** et **n'entre par en contradiction**
+
+On veut définir une grande partie des mathématiques par des règles de substitution, de manière à pouvoir toujours retomber sur les symboles de base "0" et "S", lorsque toutes les substitutions ont été appliqués
+
+---
+
+# Logique récursive pour définir les opérations
+
+On va définir l’addition, la multiplication et tout le reste simplement par substitution
   - Pas de "calcul" au sens commun (numérique)
-  - Du "calcul" algorithmique, des suites de substitutions, que l'on peut faire mécaniquement sur papier, on que l'on peut coder
-- Le processus est toujours le même et se fait récursivement:
+  - Du "calcul algorithmique", des suites de substitutions, que l'on peut faire mécaniquement sur papier, ou que l'on peut coder
+
+Le processus est toujours le même et se fait récursivement:
   - On définit la substitution en zéro (point de départ)
   - On définit récursivement l’opération pour le successeur d’un nombre quelquonque
 
----
-
-# Définir l'addition $+$
-
-- Reprenons les pommes, intuitivement des règles de substitutions traduisant l'additions seraient:
-  - 🍎🍎🍎 + 🍎🍎  $\rightarrow$ 🍎🍎🍎🍎🍎
-  - 🍎 + 🍎 $\rightarrow$ 🍎🍎
-  - 🍎🍎🍎🍎 + 🍎 $\rightarrow$ 🍎🍎🍎🍎🍎
-- On comprend qu'il existe une infinité de règles valides, c'est la table d'addition à une infinité de ligne et colonne, on ne peut pas tout énumérer !
-- Peut on trouver un nombre fini de règles de substitutions qui permettent de construire l'infinité des règles d'addition possibles ?
-  - Par itération de substitutions
-- 🍎🍎🍎 + 🍎🍎 $\rightarrow$ 🍎 (🍎🍎 + 🍎🍎) $\rightarrow$ 🍎🍎 (🍎 + 🍎🍎) $\rightarrow$ 🍎🍎🍎( + 🍎🍎) $\rightarrow$ 🍎🍎🍎🍎🍎
-  - 2 règles:
-    - 🍎$n$ + $x$ $\rightarrow$ 🍎$(n + x)$
-    - $+ x$ $\rightarrow x$
+De cette manière, on va pouvoir ajouter des symboles au language mathématique pour l'enrichir et simplifier les notations futures, en garantissant toujours de pouvoir revenir à la notation primitive avec des "S" et des "0"
 
 ---
 
-# Définir l'addition $+$
+# Rapport avec le binaire et la compilation
 
-- Dans notre cas, les entiers peuvent être de deux formes seulement:
-  - $0$ est un entier
-  - Si $n$ est un entier, $Sn$ est un entier
-- On va donc définir, par substitution, a quoi correspond $0 + x$ et $Sn + x$, ou $x$ est un entier
-  - Le premier est facile $0 + x \rightarrow x$
-- Le deuxième est plus compliqué, on voudrait pouvoir écrire $Sn + x \rightarrow Snx$
-  - Mais $nx$ ne veut rien dire dans notre language, on ne peut pas "concaténer" deux variables
-  - Pourquoi ? Imaginons que $n = SSS0$ et $x = S0$, alors $nx = SSS0S0$, ce n'est pas un nombre entier valide synatiquement
-- Par contre, on peut additionner, puisqu'on est en train de définir l'addition !
-  - Une concaténation, finalement c'est une addition
-  - Donc $nx$ c'est plutot $n + x$
-  - $Sn + x \rightarrow S(n + x)$
+En informatique, et plus généralement en electronique numérique, tout se réduit à du calcul sur les symboles "0" et "1", le language binaire
+
+Pourtant en tant que programmeur, on a accès a des languages de programmation, des interface graphiques, des LLMs, qui permettent à priori d'exprimer beaucoup plus
+
+Mais en réalité, on peut exprimer exactement la même chose en terme de puissance, les interface de haut niveau nous permettent "juste" de nous faciliter la tache de manipuler le calcul de la machine
+
+Passer d'un language de haut niveau à du binaire executable par un processeur, c'est faire de la compilation (ou de l'interpretation), c'est à dire définir les règles de substitution pour retomber sur du language machine
+
+Dans notre cas, le language final est encore plus simple que du binaire: c'est du "unaire", on a deux symbole "0" et "S", mais "0" n'apparait toujours qu'une fois, il marque juste un point de départ. Le symbole important c'est le "S", dont le nombre d'occurence traduit le nombre entier manipulé
 
 ---
 
-# Définir l'addition $+$
+# L'addition intuitive $+$
 
-- Nos règles:
+Reprenons les pommes, intuitivement des règles de substitutions traduisant l'addition seraient:
+- 🍎🍎🍎 + 🍎🍎  $\rightarrow$ 🍎🍎🍎🍎🍎
+- 🍎 + 🍎 $\rightarrow$ 🍎🍎
+- 🍎🍎🍎🍎 + 🍎 $\rightarrow$ 🍎🍎🍎🍎🍎
+
+Il y a une infinité de règles valides de la sorte, c'est une table d'addition avec une infinité de lignes et de colonnes !
+
+La question: peut on définir un nombre fini de règles de substitutions qui permettent de construire l'infinité des règles d'addition possibles ?
+
+Comment passer d'une finité de substitution à une infinité ? en posant des règles de substitution récursives
+
+---
+
+#  Faire emerger la récursion sur $+$
+
+- Partons de 🍎🍎🍎 + 🍎🍎
+  - 🍏🍎🍎 + 🍎🍎 sans changer la sémantique
+    - On observe la sous chaine 🍎🍎 + 🍎🍎 => 🍏🍎 + 🍎🍎
+      - On observe la sous chaine 🍎 + 🍎🍎 => 🍏 + 🍎🍎
+        - On observe la sous chaine + 🍎🍎
+        - Qu'on peut réécrire en 🍎🍎 => on fait disparaitre "+" car on addition "rien" à gauche (sémantique: "ajouter rien à un nombre, c'est pareil que juste le nombre")
+      - On peut donc remplacer 🍏 + 🍎🍎 par 🍏🍎🍎, donc 🍎 + 🍎🍎 par 🍎🍎🍎
+    - On peut donc remplacer 🍏🍎 + 🍎🍎 par 🍏🍎🍎🍎, donc 🍎🍎 + 🍎🍎 par 🍎🍎🍎🍎
+  - On peut donc remplacer 🍏🍎🍎 + 🍎🍎 par 🍏🍎🍎🍎🍎, donc 🍎🍎🍎 + 🍎🍎 par 🍎🍎🍎🍎🍎
+
+---
+
+# Règles de substitution pour l'addition $+$
+
+On introduit les parenthèses pour représenter la priorité, et on simplifie en suite de substitutions:
+
+🍎🍎🍎 + 🍎🍎 $\rightarrow$ 🍏 (🍎🍎 + 🍎🍎) $\rightarrow$ 🍏🍏 (🍎 + 🍎🍎) $\rightarrow$ 🍏🍏🍏( + 🍎🍎) $\rightarrow$ 🍏🍏🍏🍎🍎
+
+La logique sous jacente: on isole une pomme à gauche à chaque étape, jusqu'a un tas de pommes vide à gauche
+
+- 2 règles:
+  - $+ x \rightarrow x$
+    - tas de pommes vide à gauche, on termine la récursion
+  - 🍎$n + x$ $\rightarrow$ 🍏$(n + x)$
+    - on isole une pomme à gauche et on itère sur $n + x$
+
+La première règle injecte toute la sémantique de l'addition: ne rien ajoutant à un nombre, c'est prendre ce nombre, on fait disparaitre le symbole $+$
+
+La deuxième règle injecte la mécanique pour aller à la première règle, en restant dans le cadre qu'on s'est posé: on peut concaténer 🍎 à gauche. Initialement 🍎 est concaténé à $n$, on l'isole pour le concaténer à $n + x$
+
+---
+
+# Addition $+$ avec notation successeur
+
+- Les règles:
   1. $0 + x \rightarrow x$
   2. $Sn + x \rightarrow S(n + x)$
-- Une machine peut elle vraiment appliquer ça ? Essayons avec l'addition $SS0 + SSS0$ (2 + 3 = 5)
-  - On veut substituer $SS0 + SSS0$, c'est de la forme $Sn + x$ avec $n = S0$ et $x = SSS0$
-    - On applique la règle 2: $SS0 + SSS0 \rightarrow S(n + x) \rightarrow S(S0 + SSS0)$
-    - On observe l'apparition d'une autre addition: $S0 + SSS0$, on recommence:
-  - On veut substituer $S0 + SSS0$, c'est de la forme $Sn + x$ avec $n = 0$ et $x = SSS0$
-    - On applique la règle 2: $S0 + SSS0 \rightarrow S(n + x) \rightarrow S(0 + SSS0)$
-  - On veut substituer $0 + SSS0$, c'est de la forme $0 + x$ avec $x = SSS0$
-    - On applique la règle 1: $0 + SSS0 \rightarrow SSS0$, fin de la récursion !
-- $SS0 + SSS0 \rightarrow S(S0 + SSS0) \rightarrow S(S(0 + SSS0)) \rightarrow S(S(SSS0)) \rightarrow SSSSS0$
-- 🍎🍎 + 🍎🍎🍎 $\rightarrow$ 🍎 (🍎 + 🍎🍎🍎) $\rightarrow$ 🍎(🍎 ( + 🍎🍎🍎)) $\rightarrow$  🍎(🍎(🍎🍎🍎)) $\rightarrow$ 🍎🍎🍎🍎🍎
+
+<AdditionDerivationWidget />
+
+---
+
+# L'addition pour une machine: pile d'appels
+
+- Les règles:
+  1. $0 + x \rightarrow x$
+  2. $Sn + x \rightarrow S(n + x)$
+
+<AdditionPileAppelsWidget />
 
 ---
 
@@ -251,32 +376,38 @@ $$
   - `addition("SS0", "SSS0") == "SSSSS0"`
   - `addition("0", "SS0") == addition("SS0", "0") == "SS0"`
 - Algorithme:
-  - On veut reproduire nos règles
+  - On veut reproduire nos règles, `a` c'est soit $0$ soit $Sn$, `b` c'est $x$
     1. $0 + x \rightarrow x$
     2. $Sn + x \rightarrow S(n + x)$
-  - `a` c'est soit $0$ soit $Sn$, `b` c'est $x$
   - Donc, si `a == "0"` on traduit en python la premiere règle
     - $\rightarrow x$
     - `return b`
   - Sinon, si `a.startswith("S")` on traduit en python la deuxième règle
     - $\rightarrow S(n + x)$
-    - `return S(addition(a[1:], b)) // S a déjà été codée plus haut`
+    - `return S(addition(a[1:], b)) // S est a été codée au premier exercice`
 
 ---
 
-# Définir la multiplication $\times$
+# Sémantique de la multiplication $\times$
 
 - Multiplier c’est itérer l’addition
-  - $n \times m$ c'est comme $m + m + ... + m$, $n$ fois
-  - On voudrait écrire $n \times m \rightarrow m + m + ... + m$, mais la notation $+ ... +$ n'existe pas dans notre language (et est imprécise)
-- On procède comme pour l'addition, on définie une règle pour $0 \times x$ et une règle pour $Sn \times x$
-  - La première doit être cohérente avec l'idée qu'on se fait de la multiplication
-  - La deuxième doit se transformer en $x + x + ... + x$ par itérations successive, avec $Sn$ termes
-- Règles
-  1. $0 \times x \rightarrow 0$
-  2. $Sn \times x \rightarrow x + (n \times x)$
-- Intuitivement, la deuxième règle extrait un $x +$, et l'application récursive sur $(n \times x)$ viendra extraire les autres $x +$
-  - A la fin on aura bien $x + x + ... + x$
+  - $n \times m$ c'est comme $m + m + ... + m$, ou $m$ est répété $n$ fois
+  - On voudrait écrire $n \times m \rightarrow m + m + ... + m$, mais la notation $+ ... +$ n'existe pas dans notre language et ne précise pas le nombre d'occurences de $+$
+
+
+---
+
+# Définir les règles pour la multiplication $\times$
+
+- On procède récursivement, comme pour l'addition, avec deux règles:
+  - Une pour $0 \times x$, qui doit traduire la sémantique de "multiplier par zéro"
+    - "Multiplier par zéro", c'est ne faire aucune addition, donc on obtient zéro
+    - $0 \times x \rightarrow 0$
+  - Une pour $Sn \times x$, qui doit traduire la sémantique de "on additionne x de multiples fois"
+    - On est récursif, donc on n'encode dans la règle qu'une seule étape: une seule addition
+    - La récursion se charge de dérouler le reste
+    - $Sn \times x \rightarrow (n \times x) + x$
+    - Intuitivement, on extrait un $+ x$, et l'application recursive $n \times x$ viendra extraire les autre pour obtenir $x + x + ... + x$ à la fin
 
 ---
 
@@ -291,13 +422,33 @@ $$
   - $\blue{0} \times \green{SSS0} \rightarrow \blue{0}$ (règle 1 avec $\green{x = SSS0}$)
 - On combine tout:
 $$
-SS0 \times SSS0 \rightarrow (S0 \times SSS0) + SSS0 \rightarrow ((0 \times SSS0) + SSS0) + SSS0 \rightarrow ((0) + SSS0) + SSS0
+SS0 \times SSS0 \red{\rightarrow} (S0 \times SSS0) + SSS0 \red{\rightarrow} ((0 \times SSS0) + SSS0) + SSS0 \red{\rightarrow} ((0) + SSS0) + SSS0
 $$
 - On fini avec une expression qui ne contient que des additions:
 $$
-((0) + SSS0) + SSS0 \rightarrow (0 + SSS0) + SSS0 \rightarrow SSS0 + SSS0 \rightarrow ... \rightarrow SSSSSS0
+((0) + SSS0) + SSS0 \red{\rightarrow} (0 + SSS0) + SSS0 \red{\rightarrow} SSS0 + SSS0 \red{\rightarrow} ... \red{\rightarrow} SSSSSS0
 $$
 - A la place des $\rightarrow ... \rightarrow$ on devrait executer la suite de substitutions des règles de l'addition
+
+---
+
+# Multiplication $\times$ avec notation successeur
+
+- Règles
+  1. $0 \times x \rightarrow 0$
+  2. $S\blue{n} \times \green{x} \rightarrow (\blue{n} \times \green{x}) + \green{x}$
+
+<MultiplicationDerivationWidget />
+
+---
+
+# Multiplication pour une machine: pile d'appels
+
+- Règles
+  1. $0 \times x \rightarrow 0$
+  2. $S\blue{n} \times \green{x} \rightarrow (\blue{n} \times \green{x}) + \green{x}$
+
+<MultiplicationPileAppelsWidget />
 
 ---
 
@@ -314,34 +465,196 @@ $$
 
 ---
 
+# La logique "construction lego"
+
+En procédant ainsi, on construit les maths comme des legos
+
+- Nos briques de base pour définir les entier naturels: la notation successeur et ses règles
+- Pour combiner des legos: le principe de substitution
+- On construit le block "addition" par dessous
+- Puis "multiplication" par dessus addition
+
+Et cette manière de procéder permet de monter jusqu'aux maths les plus avancées
+
+L'avantage: on sait qu'on peut toujours redescendre à un niveau très simple et mécanique quelque soit la complexité des objets qu'on manipule
+
+La notation successeur, c'est le "bas niveau" des maths, l'assembleur en quelque sorte
+
+---
+
+# Notion de vérité et axiomatique
+
+Les objets formels composés de $0$, $S$, $+$, $\times$ qu'on manipule nous permettent de représenter des nombres entier naturel, et les manipuler pour compter, additionner, multiplier, de la même manière qu'on pourrait le faire avec des objets du monde réel comme les 🍎
+
+Mais derrière la formalisation se cache la notion de vérité: on veut que notre formalisme ne permette de dériver que des choses "vraies". On ne voudrait pas avec notre formalisme arriver à quelque chose de faux comme "le nombre trois" et le "nombre cinq" sont les même.
+
+Mais comment prouver que notre formalisme ne donne que des formules de symboles qui représente des choses vraies ? C'est maleureusement impossible à prouver (théorème d'incomplétude de Godel)
+
+Les définitions de base qu'on a posé dans notre formalisme sont appelés **axiomes**:
+
+- il existe un nombre entier naturel appelé "zéro" et noté $0$
+- si $n$ est un entier naturel, il existe un entier naturel appelé "successeur de $n$" et noté $Sn$
+
+On les construit via l'intuition, et on les considère vrai, et on leur fait confiance comme base solide. Choisir des axiomes simple est important pour avoir cette confiance.
+
+---
+
+# Egalité
+
+En maths on manipule usuellement le symbole d'égalité $=$ pour représenter que deux objets sont les même. Ecrire $A = B$ est vraie, cela signifie que l'expression à gauche est sémantiquement toujours égale à l'expression à droite
+
+Par exemple $3 + 2 = 5$ est une égalité. Une égalité peut être vraie ou fausse, mais en général on ne s'intéresse qu'aux égalités vraies, et on veut souvent démontrer des égalités, c'est a dire prouver qu'elles sont vraies.
+
+Dans notre formalise on écrirait l'égalité $3 + 2 = 5$ sous la forme $SSS0 + SS0 = SSSSS0$.
+
+---
+
+# Prouver l'égalité
+
+Comment prouver que l'égalité $SSS0 + SS0 = \green{SSSSS0}$ est vraie ?
+
+De manière générale on prouve une égalité en montrant qu'on peut transformer la partie gauche et/ou la partie droite en quelque chose d'identique syntaxiquement: la meme combinaison de symboles.
+
+Dans notre cas, on peut appliquer nos règles de substitution pour l'addition:
+
+$SSS0 + SS0 \rightarrow S(SS0 + SS0) \rightarrow S(S(S0 + SS0)) \rightarrow S(S(S(0 + SS0))) \rightarrow S(S(S(SS0))) \rightarrow \green{SSSSS0}$
+
+On obtient bien la même représentation symbolique que la partie droite de l'égalité, on peut donc logiquement considérer que l'égalité est vraie (et avoir confiance dans nos règles pour l'addition puisqu'on rejoint l'intuition et la réalité)
+
+---
+
+# Substitution et égalité
+
+A priori une fois qu'on a définit une règle $x \rightarrow y$, on a aussi $y \rightarrow x$, et on peut dire que l'égalité $x = y$ est vraie selon nos règles.
+
+- Si on est capable de construire une suite de substitution $A \rightarrow ... \rightarrow B$ et/ou $B \rightarrow ... \rightarrow A$
+  - Ou encore $A \rightarrow ...\rightarrow C$ et $B \rightarrow ... \rightarrow C$
+- Alors on conclue $A = B$ est vraie, cela nous permet de **passer de la syntaxe à la sémantique**
+
+Attention, le passage de la sémantique a la syntaxe n'est par contre pas garanti (théorème d'incomplétude de Godel à nouveau): on peut avoir $A = B$ sans être capable de le démontrer mécaniquement, par enchainement de substitutions. Heureusement une grande majorité des égalité reste prouvable syntaxiquement, par enchainement de substitutions.
+
+---
+
+# Consistance des règles de substitution
+
+On a globalement deux types de règles de substitution $x \rightarrow y$:
+- Celles qu'on choisit pour nos définition, de manière arbitraire. C'est ce qu'on a fait pour l'addition et la multiplication.
+- Celles qu'on peut démontrer à partir des règles de substitution de base. En général ce qu'on démontre c'est une égalité $A = B$, ce qui nous donne les subtitution $A \rightarrow B$ et $B \rightarrow A$ qu'on peut ajouter à notre boite de legos
+
+Pour les règles qu'on choisit, celles qu'on construit nous même, on cherche à traduire une certaine sémantique (l'addition doit additionner, la multiplication doit multiplier !).
+
+Et surtout on veut des règles qui ne se contredisent pas: qui lorsqu'on les combine mènent toujours à des égalités vraies.
+
+Par exemple si une combinaison de règle me permet de dériver $x \rightarrow S0$ et une autre combinaison de règle me permet de dériver $x \rightarrow SS0$, on aurait l'égalité $S0 = SS0$, qui est fausse. Un ensemble de règles qui permet cela est dit inconsistant, on ne peut pas faire des maths qui traduisent la logique avec.
+
+---
+
+# Exemple de règles sémantiquement invalides pour l'addition
+
+Par exemple si j'avais choisit les règles suivantes pour l'addition:
+- $0 + x \rightarrow 0$ (mauvaise règle)
+- $Sn + x \rightarrow S(n + x)$ (règle 2 classique)
+
+Alors si je déroule $S0 + S0 \rightarrow S(0 + S0) \rightarrow S(0) \rightarrow S0$
+
+J'obtient que 1 + 1 = 1. A priori c'est faux, ou en tout cas ça ne traduit pas la sémantique de l'addition.
+
+Et si je tente l'addition 0 + 1 et 1 + 0, j'obtiens deux résultats différents:
+- $0 + S0 \rightarrow 0$
+- $S0 + 0 \rightarrow S(0 + 0) \rightarrow S0$
+
+Ce n'est pas forcément inconsistant à ce stade, c'est peut être une opération tout a faire correcte, qui ne traduit juste pas l'addition mais autre chose.
+
+---
+
 # Propriétés
 
-- Une propriété est une égalité générale vraie
-  - C'est a dire une certaine substitution qui peut s'obtenir quelque soit les valeurs des nombres
-- Nous avons par exemple les propriétés suivantes:
+- Une propriété est une égalité générale vraie, avec des variables
+  - C'est a dire une certaine substitution qui peut s'obtenir quelque soit les valeurs des variables
+- Nous avons par exemple les propriétés suivantes, auquelles on donne un nom car on les rencontre souvent pour simplifier des calculs, on les apprend en général au collège:
   - Associativité: $(a \times b) \times c = a \times (b \times c) = a \times b \times c$
   - Associativité: $(a + b) + c = a + (b + c) = a + b + c$
   - Commutativité: $a + b = b + a$
   - Commutativité: $a \times b = b \times a$
   - Elément neutre: $a \times S0 = a$ (rappel: $S0$ c’est 1)
   - Distributivité: $a \times (b + c) = a \times b + a \times c$
-- Ce sont des règles qu'on apprend en général au collège qui permettent de simplifier des calculs (et simplifier, c'est substituer pour réduire)
-- En remplaçant $a$, $b$ et $c$ par n'importe quel nombre, et en appliquant nos algorithmes d'addition/multiplication, on constaterait que des propriétés sont vraies
-- Mais comment démontrer formellement qu'elles sont tout le temps vraie ?
+- En remplaçant $a$, $b$ et $c$ par n'importe quel nombre, et en appliquant nos algorithmes d'addition/multiplication, on constaterait que les égalités sont toujours vraies
+
+---
+
+# Prouver qu'une égalité est une propriété
+
+Comment démontrer formellement qu'une propriété est tout le temps vraie ?
+
+On a dit plus tot que pour prouver $A = B$, on peut essayer de transformer $A$ en $B$, ou $B$ en $A$, ou transformer les deux en $C$, en appliquant des règles de substitution. C'est ce qu'on a fait pour $SSS0 + SS0 = SSSSS0$, on a juste calculé.
+
+Mais dans le cas d'une propriété comme $a + b = b + a$ (commutativité), on a des variables $a$ et $b$, qu'on peut remplacer par n'importe quelle combinaison de nombres.
+
+Je ne peux pas essayer pour tous les nombres entiers, il y en a une infinité. Comment passer du fini (une seule formule) à une infinité de résultats vrais ?
+
+On a déjà fait du passage du fini vers l'infini:
+- L'axiome "si $n$ est un entier naturel alors $Sn$ est un entier naturel" construit une infinité d'entiers naturels
+- Les définitions de l'addition/multiplication n'ont chacune que 2 règles, mais permettent une infinité de calcul
+
+La réponse reste toujours la même: la récursivité, et on peut appliquer la même chose pour prouver.
+
+---
+
+# Notation et exemple
+
+On va adopter la notation fonctionelle $P(n)$ pour parler d'une propriété sur un nombre entier naturel. On va prendre un exemple concret pour les slides suivantes
+
+$$
+P(n) \rightarrow \green{0 + n} = \blue{n + 0}
+$$
+
+Cette propriété dit "calculer $0 + n$ c'est pareil que calculer $n + 0$". Cela peut paraitre évident de prime abord, mais en maths l'évidence ne suffit pas sauf pour les axiomes. Passé les axiomes, on veut tout démontrer, prouver que la logique de nos règles mène bien a de nouvelles évidences.
+
+---
+
+# Tentative de preuve
+
+$$
+P(n) \rightarrow \green{0 + n} = \blue{n + 0}
+$$
+
+Essayons d'abord de prouver cette égalité de manière naive: on prouve une égalité en montrant qu'on peut transformer à gauche et à droite pour obtenir le meme résultat.
+
+Cette propriété fait intervenir l'addition, nos règles pour l'addition sont:
+1. $0 + x \rightarrow x$
+2. $Sn + x \rightarrow S(n + x)$
+
+La partie gauche de l'égalité nous permet d'appliquer la règle 1.
+
+$$
+\green{0 + n} \rightarrow \green{n}
+$$
+
+Mais la partie droite $\blue{n + 0}$ ? On ne peut ni appliquer la règle 1 (il faudrait que ça commence par $0 +$), ni la règle 2 (il faudrait que ça commence par $Sn +$)
+
+On est donc bloqué, il nous faut un nouvel outil.
 
 ---
 
 # Démonstration par principe de récurrence
 
-- Je ne peux pas essayer pour tous les nombres entiers
-  - Comment passer du fini à l’infini ?
-  - On a déjà fait un passage du fini à l'infini par nos règles d'addition/multiplication
-    - 2 règles permettent de faire une infinité d'additions
-    - la mécanique était de définir une règle pour 0, et une règle recursive
-    - On peut faire pareil pour démontrer une propriété
-- Si une propriété $P$ est vraie pour 0 et qu’elle se « propage » d’un entier à son successeur, alors elle est vraie pour tous les entiers naturels
-  - En logique propositionelle on écrit:
-    - $(P(0)$ et $P(n) \implies P(Sn))$ $\implies$ $P(n)$ pour tout $n$
+$$
+P(n) \rightarrow \green{0 + n} = \blue{n + 0}
+$$
+
+Le problème de $\blue{n + 0}$, c'est qu'il fait intervenir directement $n$, sans correspondre syntaxiquement à nos règles. Ce qu'on voudrait, c'est faire intervenir $Sn$, car il nous permet de raisonner récursivement ($Sn$ est construit à partir de $n$, on peut construire une procédure récursive sur $Sn$ qui se réapplique sur $n$, jusqu'a 0)
+
+Pour cela on va se donner un nouvel outil, le principe de récurrence, qui est un axiome qui permet de propager la notion de vérité sur l'ensemble infini des entiers naturels.
+
+Le principe de récurrence dit: si une propriété $P$ est vraie pour 0 et qu’elle se « propage » d’un entier à son successeur, alors elle est vraie pour tous les entiers naturels
+  - Si $P(0)$ est vraie
+  - et si la substitution "$P(n)$ est vraie $\rightarrow P(Sn)$ est vraie" est consistante quelque soit $n$ (propagation)
+  - Alors $P(n)$ est vraie quelque soit $n$
+
+---
+
+# Image des dominos
+
 - Image des dominos
   - Si un premier domino tombe (propriété vraie pour 0)
   - Et que la chute d’un domino entraine la chute du suivant (propagation d'un entier à son successeur)
@@ -352,54 +665,85 @@ $$
 # Principe de récurrence et substitutions
 
 - Dans le principe de récurrence se cache en réalité une infinité de substitutions
-- En logique, écrire que $P(n) \implies P(Sn)$, cela signifie que je peux substituer $P(Sn)$ à $P(n)$ si $P(n)$ est vraie.
-  - $P(n) \implies P(Sn)$ me permet ensuite d'appliquer $P(n) \rightarrow P(Sn)$ dans une suite de substitution
 - Lorsqu'on applique le principe de récurrence:
-  - On démontre que $P(0)$ est vraie, je peux donc écrire
+  - On démontre que $P(0)$ est vraie (en général on prouve une égalité simple), je peux donc écrire
     - $P(0)$ est vraie
-  - On démontre que $P(n) \implies P(Sn)$ est vrai quelque soit $n$, donc pour $n = 0$ je peux substituer:
+  - On démontre que $P(n) \rightarrow P(Sn)$ quelque soit $n$ est une règle valide (en général on prouve a nouveau une égalité simple), donc pour $n = 0$ je peux substituer:
     - $P(0)$ est vraie $\rightarrow$ $P(S0)$ est vraie
   - Et pour $n = S0$ je peux substituer:
     - $P(S0)$ est vraie $\rightarrow$ $P(SS0)$ est vraie
   - Et pour $n = SS0$ je peux substituer:
     - $P(SS0)$ est vraie $\rightarrow$ $P(SSS0)$ est vraie
-  - ... On peut dérouler une infinité de propriétés qu'on énonce vraie, une pour chaque entier
+  - ... On peut dérouler une infinité de propriétés qu'on énonce vraie, une pour chaque entier naturel
 
 ---
 
-# Exemple
+# Démonstration de l'exemple par récurrence
 
-- Montrons que $0 + n = n + 0$
-  - Parait évident, mais il faut que ça fonctionne « syntaxiquement »
-  - Notre définition de l’addition ne permet que de calculer directement la partie gauche du $=$
-    - C'est la règle 1. $0 + x \rightarrow x$
-    - Mais la partie droite n'est pas de la forme de la règle 2. $Sn + x \rightarrow S(n + x)$
-  - On doit donc raisonner par récurrence
-- On pose la propriété $P(n)$: $0 + n = n + 0$
-- On traduit $P(0)$: $0 + 0 = 0 + 0$
-  - C’est bien vrai
-- On doit montrer $P(n) => P(Sn)$
-  - On suppose que $P(n)$ est vrai, donc que $0 + n = n + 0$ pour un certain $n$
-  - On étudie $P(Sn)$: $0 + Sn = Sn + 0$
-    - on doit montrer que cette égalité est vraie en ayant supposé $0 + n = n + 0$
+$$
+P(n) \rightarrow \green{0 + n} = \blue{n + 0}
+$$
+
+On commence par démontrer $P(0)$, on réécrit donc avec $n=0$:
+
+$$
+P(0) \rightarrow \green{0 + 0} = \blue{0 + 0}
+$$
+
+Cette propriété est vraie, on à la meme combinaison de symboles à gauche et à droite du égal. On pourrait dérouler le calcul (et obtenir $0$) mais ce n'est meme pas nécessaire, la syntaxe nous dit déjà qu'on a bon.
+
+Ensuite on veut démontrer que "$P(n)$ est vraie $\rightarrow P(Sn)$ est vraie", c'est à dire que "si la propriété est vraie pour $n$, alors elle est vraie pour $Sn$ son successeur"
+
+On vient de démontrer que $P(0)$ est vraie, donc si on arrive à démontrer "$P(n)$ est vraie $\rightarrow P(Sn)$ est vraie", alors $P(S0)$ sera vraie, donc $P(SS0)$ sera vraie, donc ... vraie à l'infini.
 
 ---
 
-# Exemple
+# Démonstration de l'exemple par récurrence (suite)
 
-- $0 + Sn = Sn + 0$ ?
-  - On doit montrer que la partie gauche est égale à la partie droite
-  - On va calculer les deux indépendament et voir si on obtient la même chose
-    - On oublie pas qu'on a supposé $0 + n = n + 0$
-- $0 + Sn \rightarrow Sn$ par application de la règle 1. $0 + x \rightarrow x$
-- $Sn + 0 \rightarrow S(n + 0)$ par application de la règle 2. $Sn + x \rightarrow S(n + x)$
-  - Or on a supposé $0 + n = n + 0$
-  - Donc $Sn + 0 \rightarrow S(n + 0) \rightarrow S(0 + n)$
-  - Or $S(0 + n) \rightarrow Sn$ par application de la règle 1. $0 + x \rightarrow x$
-  - Donc $Sn + 0 \rightarrow Sn$
-- On a bien $0 + Sn \rightarrow Sn$ et $Sn + 0 \rightarrow Sn$ donc $0 + Sn = Sn + 0$
-- On a montré qu'en supposant $P(n)$ ($0 + n = n + 0$) vraie, on a forcement $P(Sn)$ ($0 + Sn = Sn + 0$) vraie
-  - Et puisque $P(0)$ ($0 + 0 = 0 + 0$) est vrai, alors $P(n)$ est vraie pour tout entier $n$
+$$
+P(n) \rightarrow \green{0 + n} = \blue{n + 0}
+$$
+
+On veut démontrer que "$P(n)$ est vraie $\rightarrow P(Sn)$ est vraie"
+
+On suppose donc que $P(n)$ est vraie pour un $n$ donné (rappel, on a déjà $0$ !).
+
+Dire que $P(n)$ est vraie, c'est dire $\green{0 + n} = \blue{n + 0}$, donc qu'on peut substituer l'un en l'autre à volonté dans la suite. On a donc accès aux règles:
+
+- $\green{0 + n} \rightarrow \blue{n + 0}$
+- $\blue{n + 0} \rightarrow \green{0 + n}$
+
+On s'interesse à $P(Sn)$:
+
+$$
+P(Sn) \rightarrow \green{0 + Sn} = \blue{Sn + 0}
+$$
+
+Cette fois ci, on à bien des $Sn$ qui apparaisse, on va pouvoir utiliser les règles de l'addition au complet.
+
+---
+
+# Démonstration de l'exemple par récurrence (suite)
+
+$$
+P(Sn) \rightarrow \green{0 + Sn} = \blue{Sn + 0}
+$$
+
+1. $0 + x \rightarrow x$
+2. $Sn + x \rightarrow S(n + x)$
+
+- A gauche du égal, règle 1 dit: $\green{0 + Sn} \rightarrow Sn$
+- A droite du égal, règle 2 dit: $\blue{Sn + 0} \rightarrow S(n + 0)$
+
+On se retrouve a nouveau avec le $n + 0$ qui nous dérangeait lors de la première tentative de preuve par égalité.
+
+Or ici, on a supposé $\green{0 + n} = \blue{n + 0}$, c'est notre hypothèse de récurrence. Donc on peut transformer le $\red{n + 0}$ qui nous gène en $\pink{0 + n}$ et continuer le calcul via la règle 1.
+
+On reprend, a droite du égal: $\blue{Sn + 0} \rightarrow S(\red{n + 0}) \rightarrow S(\pink{0 + n}) \rightarrow S(n) \rightarrow Sn$
+
+On obtient bien à gauche et à droite du égal le résultat $Sn$, donc $P(Sn)$ est vraie, sous hypothèse $P(n)$ est vraie.
+
+Combiné à $P(0)$ est vraie, $P$ se propage sur l'ensemble des entiers naturels, donc $P(n)$ vraie quelque soit $n$.
 
 ---
 
@@ -409,27 +753,17 @@ $$
 
 ---
 
-# Substitution et égalité
+# Axiomes de Peano
 
-- Dans les slides précédentes j'ai utilisé le symbole $=$ de manière assez informelle
-- Ecrire $A = B$ est vraie, cela signifie que l'expression à gauche est sémantiquement toujours égale à l'expression à droite
-- Si on est capable de construire une suite de substitution $A \rightarrow ... \rightarrow B$ et/ou $B \rightarrow ... \rightarrow A$
-  - Ou encore $A \rightarrow ...C$ et $B \rightarrow ...C$
-- Alors on conclue $A = B$ est vraie, cela nous permet de passer de la syntaxe à la sémantique
-- Le passage de la sémantique a la syntaxe n'est par contre pas garanti comme on le verra plus tard
-  - On peut avoir $A = B$ sans être capable de le démontrer mécaniquement, par enchainement de substitutions
-
----
-
-# Arithmétique de Peano
-
-- Ce qu’on a vu correspond aux axiomes de Peano:
+- Ce qu’on a vu correspond aux axiomes de Peano (https://fr.wikipedia.org/wiki/Axiomes_de_Peano) permettant de théoriser l'arithmétique sur les entiers naturels:
   - L'élément appelé zéro et noté $0$ est un entier naturel.
   - Tout entier naturel $n$ a un unique successeur, noté $Sn$ qui est un entier naturel.
   - Aucun entier naturel n'a $0$ pour successeur.
   - Deux entiers naturels ayant le même successeur sont égaux.
   - Si un ensemble d'entiers naturels contient $0$ et contient le successeur de chacun de ses éléments, alors cet ensemble correspond aux entiers naturels
-- Une grande partie des maths modernes peuvent être construite par-dessus ces axiomes
+- Autre exemple d'axiomatique en maths:
+  - la géométrie euclidienne https://fr.wikipedia.org/wiki/G%C3%A9om%C3%A9trie_euclidienne
+  - la théorie des ensembles https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_ensembles
 
 ---
 layout: intro
@@ -474,18 +808,42 @@ class: text-center
 # Exemple
 
 - $SSSSSSSSSSSSSSSSSSSSSSS0$
-- $= SSSSSSSSSS0 + SSSSSSSSSS0 + SSS0$
-- $= SSSSSSSSSS0 \times SS0 + SSS0$
-- $= 23$
+- $\rightarrow SSSSSSSSSS0 + SSSSSSSSSS0 + SSS0$
+- $\rightarrow SSSSSSSSSS0 \times SS0 + SSS0$
+- $\rightarrow 23$
+
+Dans l'autre sens:
+
+- $23$
+- $\rightarrow 20 + 3$
+- $\rightarrow 2 \times 10 + 3$
+- $\rightarrow SSSSSSSSSS0 \times SS0 + SSS0$
+- $\rightarrow SSSSSSSSSSSSSSSSSSSSSSS0$
+
+---
+
+# Gros exemple et puissance
+
+- $256$
+- $\rightarrow 250 + 6$
+- $\rightarrow 25 \times 10 + 6$
+- $\rightarrow (2 \times 10 + 5) \times 10 + 6$
+- $\rightarrow (2 \times 10 + 5) \times 10 + 6$
+- $\rightarrow 2 \times 10 \times 10 + 5 \times 10 + 6$
+- $\rightarrow SS0 \times SSSSSSSSSSSSSSSSSSSSSSS0 \times SSSSSSSSSSSSSSSSSSSSSSS0 + SSSSS0 \times SSSSSSSSSSSSSSSSSSSSSSS0 + SSSSSS0$
+
+On a $2 \times 10 \times 10 + 5 \times 10 + 6$ qui fait apparaitre des multiplications de 10 par lui même. C'est ce qu'on appelle une puissance, ou une exponentiation. On peut réécrire $2 \times 10^2 + 5 \times 10^1 + 6 \times 10^0$
+
+Plus le nombre est grand, plus sa décomposition fera apparaitre de grandes puissances de 10.
 
 ---
 
 # Exponentiation
 
-- L’opération de groupement récursif des S correspond à l’exponentiation, l’itération de la multiplication
+L’opération de groupement récursif des S correspond à l’exponentiation, l’itération de la multiplication
 - Soit $x$, $n$ des nombres entier naturels, on pose:
   - $x^0 \rightarrow 1$
-  - $x^{Sn} \rightarrow x^n \times n$
+  - $x^{Sn} \rightarrow x^n \times x$
 - Propriété:
   - $x^{a + b} = x^a \times x^b$
 
@@ -497,7 +855,7 @@ class: text-center
   - $= SSSSSSSSSS0^{𝑆𝑆0} \times S0 + SSSSSSSSSS0^{𝑆0} \times S0 + SSSSSSSSSS0^0 \times SSSSS0$
 - De manière générale, un nombre écrit $a_ka_{k - 1}...a_0$ en base 10 a pour valeur:
   - $10^ka_k + 10^{k-1}a_{k - 1} + ... + 10^0a_0$
-- Et peut être convertis en notation $S$ par substitution:
+- Et peut être convertis en notation $S$ par substitution récursive:
   - $subs(a_ka_{k - 1}...a_0) = SSSSSSSSSS0^{subs(k)} subs(a_k) + SSSSSSSSSS0^{subs(k - 1)} subs(a_{k - 1}) + ... + SSSSSSSSSS0^0 subs(a_0)$
 
 ---
@@ -518,6 +876,7 @@ class: text-center
 - Taille de la notation beaucoup plus petite
   - Par exemple, le nombre 123456789 est très grand, mais sa notation en base 10 ne contient que 9 chiffres
   - Le nombre de symbole à utiliser pour représenter un nombre $n$ en base $k$ est de l’ordre de $\log_k(n)$
+    - La fonction logarithme c'est l'inverse d'une exponentielle: une exponentielle augmente de plus en plus vite, un logarithme augmente de plus en plus lentement
 - Algorithmes efficaces pour addition, multiplication, soustraction, division
   - Car la taille de la notation est petite par rapport aux nombres
 
@@ -595,11 +954,11 @@ class: text-center
 # Les opérations inverses
 
 - L’addition s’inverse par soustraction
-  - Si $n$ est tel que $n = a + b$, alors on autorise la substitution $n – a \rightarrow b$
+  - Si $n$ est tel que $n = a + b$, alors on autorise la substitution $n - a \rightarrow b$
     - La soustraction se définit à partir de l’addition
     - Par exemple on a $5 = 3 + 2$, on a donc $5 - 3 \rightarrow 2$
   - En théorie à ce stade on ne peut pas soustraire si $a > n$
-    - $b = 3 – 5 \rightarrow 3 = 5 + ?$ (la solution entière n’existe pas)
+    - $b = 3 - 5 \rightarrow 3 = 5 + ?$ (la solution entière n’existe pas)
 - La multiplication s’inverse par division
   - Si $n$ est tel que $n = a \times b$, alors on autorise la substitution $b = \frac{n}{a}$
     - La division se définit à partir de la multiplication
